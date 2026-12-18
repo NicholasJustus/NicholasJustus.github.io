@@ -1,93 +1,583 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Nicholas Justus's CS 499 Computer Science ePortfolio, including a professional self-assessment, code review, and three software enhancement narratives.">
-  <title>Nicholas Justus | Computer Science ePortfolio</title>
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: Arial, sans-serif; line-height: 1.7; color: #263238; background: #f4f6f8; }
-    header { background: #172b4d; color: white; padding: 48px 20px; text-align: center; }
-    header h1 { margin: 0; font-size: 2.3rem; }
-    header p { margin-bottom: 0; color: #dce6f2; }
-    nav { background: #243b60; padding: 12px; text-align: center; position: sticky; top: 0; z-index: 10; }
-    nav a { color: white; text-decoration: none; margin: 0 12px; font-weight: bold; }
-    main { max-width: 980px; margin: 30px auto; padding: 0 18px; }
-    section { background: white; margin-bottom: 24px; padding: 28px; border-radius: 10px; box-shadow: 0 2px 8px #0000000d; }
-    h2 { color: #172b4d; margin-top: 0; }
-    h3 { color: #304d75; }
-    a { color: #1759a6; }
-    .links a { margin-right: 16px; }
-    .note { border-left: 4px solid #8aa6c8; padding-left: 14px; color: #43536a; }
-    footer { text-align: center; padding: 24px; color: #657080; }
-    @media (max-width: 600px) { nav a { display: inline-block; margin: 5px; } header h1 { font-size: 1.8rem; } section { padding: 20px; } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nicholas Justus | Game Developer, Pixel Artist &amp; Software Engineer</title>
+<meta name="description" content="Nicholas Justus is an indie game developer and pixel artist releasing games as Sunday Drive Games, with a B.S. in Computer Science (Summa Cum Laude) and a year of embedded aerospace test engineering.">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="images/favicon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+
+<!-- Search this file for "EDIT" to find the things you may want to change. -->
+
+<style>
+/* The four colors from the Sunday Drive Games logo */
+:root{
+  --gb0:#210b1b; --gb1:#4d222c; --gb2:#9d654c; --gb3:#cfab51;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-size:1.0625rem;line-height:1.6;background:var(--gb0);color:var(--gb3)}
+img{max-width:100%;height:auto;display:block;image-rendering:pixelated;image-rendering:crisp-edges}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3{font-family:"Pixelify Sans",monospace;font-weight:500;line-height:1.25;letter-spacing:.03em}
+h2{font-size:clamp(1.9rem,4.5vw,2.8rem);margin-bottom:.6rem}
+h3{font-size:1.3rem}
+p+p{margin-top:.9rem}
+.lead{max-width:38em;margin-bottom:2rem;opacity:.92}
+
+/* Each section "turns on" its own palette via these variables */
+.band{background:var(--bg);color:var(--ink);padding:5rem 0}
+.band a.btn{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.band a.btn.ghost{background:transparent;color:var(--ink)}
+
+.btn{display:inline-block;font-family:"Pixelify Sans",monospace;font-weight:500;letter-spacing:.03em;font-size:1.05rem;text-decoration:none;
+  padding:.65rem 1.15rem;border:3px solid currentColor;background:var(--gb3);color:var(--gb0);border-color:var(--gb3);
+  transition:transform .08s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--gb3)}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem}
+
+/* ---------- Nav ---------- */
+.nav{padding:1rem 0;position:relative;z-index:2}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.nav a{text-decoration:none;font-weight:700}
+.brand{font-family:"Pixelify Sans",monospace;font-weight:500;letter-spacing:.03em;font-size:1.2rem}
+.nav ul{list-style:none;display:flex;gap:1.3rem;flex-wrap:wrap}
+.nav ul a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+
+/* ---------- Hero ---------- */
+.hero{padding:2rem 0 5rem}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(1.9rem,5vw,3.6rem);line-height:1.2;letter-spacing:.04em}
+.namerow{display:flex;align-items:center;gap:1.25rem;margin-bottom:1.1rem}
+.namerow h1{min-width:0}
+.portrait{width:144px;height:144px;border:4px solid var(--gb3);flex:none}
+.hero .role{font-family:"Pixelify Sans",monospace;font-weight:400;letter-spacing:.03em;line-height:1.4;font-size:clamp(1.2rem,3vw,1.6rem);color:#e9cf8c;margin-bottom:1.1rem}
+.hero p.lede{max-width:32em;margin-bottom:1.8rem}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.8rem}
+.facts li{border:2px solid var(--gb2);padding:.1rem .65rem;font-size:.95rem;font-weight:700}
+.logo-frame{border:4px solid var(--gb3);background:var(--gb0);padding:0}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.logo-frame{max-width:420px}}
+
+/* ---------- Engineering (gold, inverted) ---------- */
+.eng{--bg:#3a1a26;--ink:var(--gb3)}
+.eng .cols{display:grid;grid-template-columns:1.35fr 1fr;gap:2.5rem;align-items:start}
+.card{border:3px solid var(--ink);padding:1.2rem 1.3rem;margin-bottom:1.25rem}
+.card header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.2rem 1rem;margin-bottom:.6rem}
+.card .when{font-weight:700;opacity:.8}
+.card ul{padding-left:1.15rem;display:grid;gap:.4rem}
+.card h3{font-size:1.15rem}
+.skill-list{list-style:none;display:grid;gap:.7rem}
+.skill-list li strong{font-family:"Pixelify Sans",monospace;font-weight:500;letter-spacing:.03em;font-size:1.05rem;display:block}
+@media(max-width:820px){.eng .cols{grid-template-columns:1fr}}
+
+/* Quick look strip */
+.quick{background:var(--gb0);padding:2.75rem 0 3rem}
+.quick h2{font-size:clamp(1.4rem,3vw,1.8rem);margin-bottom:.3rem}
+.quick p.hint{opacity:.85;margin-bottom:1.4rem}
+.qgrid{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.qgrid li{display:flex}
+.qgrid a{flex:1;display:block;text-decoration:none;border:3px solid var(--gb2);background:var(--gb1);transition:transform .1s,border-color .1s}
+.qgrid a:hover,.qgrid a:focus-visible{transform:translateY(-3px);border-color:var(--gb3)}
+.qthumb{aspect-ratio:16/10;overflow:hidden;background:var(--tile,#1a0a1d);display:grid;place-items:center}
+.qthumb{position:relative}.qthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.qlabel{display:block;padding:.7rem .9rem .8rem;font-family:"Pixelify Sans",monospace;font-weight:500;letter-spacing:.02em;font-size:1.15rem;line-height:1.25;color:var(--gb3)}
+@media(max-width:900px){.qgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.qgrid{grid-template-columns:1fr}}
+
+/* ---------- Game bands ---------- */
+.game-head{display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:end;margin-bottom:2rem}
+.game-head .btns{align-self:end}
+.tags{list-style:none;display:flex;flex-wrap:wrap;gap:.45rem;margin:.9rem 0 1rem}
+.tags li{border:2px solid var(--ink);padding:0 .55rem;font-size:.9rem;font-weight:700}
+.game-head p{max-width:40em}
+figure{margin:0}
+figcaption{font-size:.92rem;margin-top:.45rem;opacity:.85}
+.tile{background:var(--tile,transparent);border:3px solid var(--ink);display:grid;place-items:center;overflow:hidden}
+.tile img{width:100%}
+.row{display:grid;gap:1.1rem}
+.r4{grid-template-columns:repeat(4,1fr)}
+.r2{grid-template-columns:repeat(2,1fr)}
+.r3{grid-template-columns:repeat(3,1fr);align-items:start}
+@media(max-width:820px){.game-head{grid-template-columns:1fr}.r4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.r2{grid-template-columns:1fr}.r3{grid-template-columns:1fr}}
+
+.tfs>.wrap,.mech>.wrap,.tater>.wrap,.concept>.wrap,.sprites>.wrap,section#sprites>.wrap{width:min(1400px,100% - 3rem)}
+/* Trust Fall Summit: icy blues */
+.tfs{--bg:#243b50;--ink:#d8e9f0;--tile:#e1f8fa}
+.tfs .top{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;margin-bottom:1.1rem}
+.tfs .r3 .tile{aspect-ratio:1}
+.tfs .r3 .tile img{height:100%;object-fit:contain}
+.tfs .sign{width:min(320px,100%);margin-bottom:.8rem}
+@media(max-width:640px){.tfs .top{grid-template-columns:1fr}}
+/* Mech game: steel and olive */
+.mech{--bg:#20252b;--ink:#dfe8cf;--tile:#625d54}
+.mech .btn{background:#8aa922!important;color:#13180d!important;border-color:#8aa922!important}
+.mech .tile.sky{--tile:#000}
+/* Tater Tot: garbage-truck green on paper */
+.tater{--bg:#1b2c1a;--ink:#d9e8c4;--tile:#2a4230}
+.tater .layout{display:grid;grid-template-columns:1.5fr 1fr;gap:1.1rem;align-items:start}
+@media(max-width:700px){.tater .layout{grid-template-columns:1fr}}
+.tater .t2{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;margin-top:1.1rem}
+@media(max-width:700px){.tater .t2{grid-template-columns:1fr}}
+/* Over the Garden Wall fan game: night forest */
+.otgw{--bg:#14212d;--ink:#eadfc4;--tile:#14212d}
+.otgw .layout{display:grid;grid-template-columns:1fr;gap:2.25rem}
+.otgw .layout>div:first-child{max-width:44rem}
+.otgw .note{font-size:.95rem;opacity:.85;margin-top:1rem}
+.otgw .shots{display:flex;flex-wrap:wrap;gap:1.5rem;align-items:flex-start}
+.otgw .shots a{display:block;text-decoration:none}
+.otgw .shots a:hover .tile,.otgw .shots a:focus-visible .tile{border-color:#eadfc4}
+.otgw .shots .tile{aspect-ratio:10/9;transition:border-color .1s}
+.otgw .shots .tile img{height:100%;object-fit:contain}
+.otgw .shots .tile{aspect-ratio:auto;width:max-content;max-width:100%}
+.otgw .shots .tile img{width:480px;height:432px;max-width:none;object-fit:fill}
+.otgw .shots figure{width:486px;max-width:100%}
+.otgw .shots .tile.nat img{height:auto}
+@media(max-width:1060px){.otgw .shots figure{width:326px}.otgw .shots .tile img{width:320px;height:288px}.otgw .shots .tile.nat img{height:auto}}
+.logo-link{display:block}.logo-link img{width:100%;height:auto;transition:transform .1s}.logo-link:hover img,.logo-link:focus-visible img{transform:scale(1.02)}
+/* Concept art: plum with autumn warmth */
+.concept{--bg:#3b2214;--ink:#f2d9a8;--tile:#241209}
+.concept .stack{display:grid;gap:1.6rem;margin-top:1.6rem}
+/* More pixel work: Game Boy palette */
+.gb{--bg:var(--gb1);--ink:var(--gb3);--tile:var(--gb0)}
+.gb .row{align-items:start}
+.gb .tile.big{--tile:var(--gb1)}
+.tile.sq{aspect-ratio:1}
+.tile.sq img{height:100%;object-fit:contain}
+
+/* ---------- Contact ---------- */
+.contact .wrap{display:grid;grid-template-columns:auto 1fr;gap:3rem;align-items:center}
+.contact img{width:328px;height:auto;max-width:none;border:4px solid var(--gb3);image-rendering:pixelated}
+@media(max-width:380px){.contact img{width:168px}}
+.contact p{max-width:34em;margin-bottom:1.5rem}
+@media(max-width:700px){.contact .wrap{grid-template-columns:1fr}}
+footer{padding:1.5rem 0;border-top:3px solid var(--gb1);font-size:.95rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+
+/* ===== Upper blocks: palette pulled from the Sunday Drive Games logo ===== */
+.nav,.hero,.quick,.eng{
+  --gb0:#1d1d21;   /* logo background grey */
+  --gb1:#2d3136;   /* asphalt */
+  --gb2:#9a624c;   /* logo stripe brown */
+  --gb3:#f3dccb;   /* logo lettering, softened cream */
+  --sky:#8cc3e6;   /* mountain sky, softened */
+  --amber:#e8a935; /* road line, softened */
+  color:var(--gb3);
+}
+.nav,.hero{background:#1d1d21}
+.nav a:hover{color:var(--amber)}
+.hero .wrap{grid-template-columns:1.05fr .95fr}
+.logo-frame{border:0;background:transparent}
+.hero h1{color:var(--gb3)}
+.hero .role{color:var(--amber)}
+.portrait{border-color:var(--sky)}
+.hero .btn:not(.ghost){background:var(--amber);border-color:var(--amber);color:#1d1d21}
+.hero .btn.ghost{color:var(--sky);border-color:var(--sky)}
+.hero .btn:hover{filter:brightness(1.08)}
+.facts li{border-color:var(--gb2);color:var(--gb3)}
+
+.eng{--bg:#25272c;--ink:var(--gb3)}
+.eng h2{color:var(--sky)}
+.eng .card{border-color:var(--gb2)}
+.eng .card h3,.eng .skill-list li strong{color:var(--sky)}
+.eng .card .when{color:var(--amber);opacity:1}
+.eng a{color:var(--amber)}
+.eng .card ul li::marker{color:var(--gb2)}
+
+.quick{background:#17171a}
+.quick h2{color:var(--sky)}
+.qgrid a{border-color:var(--gb2);background:#25272c}
+.qgrid a:hover,.qgrid a:focus-visible{border-color:var(--sky)}
+.qlabel{color:var(--gb3)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.logo-frame{max-width:560px}}
+</style>
 </head>
 <body>
-  <header>
-    <h1>Nicholas Justus</h1>
-    <p>Computer Science | Software Engineering | Independent Game Development</p>
-  </header>
-  <nav>
-    <a href="#about">Self-Assessment</a>
-    <a href="#review">Code Review</a>
-    <a href="#software">Software Engineering</a>
-    <a href="#algorithms">Algorithms</a>
-    <a href="#databases">Databases</a>
-  </nav>
-  <main>
-    <section id="about">
-      <h2>Professional Self-Assessment</h2>
-      <p>Completing my Computer Science degree has helped me become more confident in learning technical concepts, working through problems, and turning ideas into working software. I have learned that development is not just about writing code that runs. It also means understanding the problem, choosing an appropriate approach, testing carefully, communicating decisions, and making changes without creating new problems. I learn best by building things and seeing how the pieces work together, so hands-on projects have been especially valuable to me.</p>
-      <p>My software engineering internship in the aerospace industry has allowed me to apply these skills in a professional setting. My work has included Python scripts, firmware testing, automated tests, log analysis, and tasks connected to development and continuous integration. This experience has shown me how important reliability, clear results, and teamwork are when software supports complex systems. It has also taught me to investigate issues methodically and make my work useful to teammates, not just get it working on my own machine.</p>
-      <p>Outside of my internship, I started Sunday Drive Games to keep developing games and improving my programming and creative skills. Building and releasing small games has required me to combine programming, design, debugging, art, and feedback. I enjoy the full process of creating a game, from the first idea to a playable result. My long-term goal is to continue growing as a software developer while building my independent game development work. I also value maintaining a healthy balance and making time for my family.</p>
-      <h3>Collaboration</h3>
-      <p>My internship has shown me that software work is rarely done in isolation. Tests, scripts, and analysis are more useful when teammates can understand the results and apply them to their own work. My game projects have also taught me to seek feedback and consider how another person experiences what I have built. These experiences have helped me become more comfortable explaining my choices and revising my work.</p>
-      <h3>Professional Communication</h3>
-      <p>Through coursework, code reviews, documentation, and internship tasks, I have practiced explaining technical work for people who may not share the same context. The CS 499 narratives and this portfolio have pushed me to explain not only what I changed, but why I changed it and what I learned. I want my code, documentation, and explanations to be clear enough that another developer can follow my reasoning.</p>
-      <h3>Algorithmic Problem-Solving</h3>
-      <p>My CS-300 Advising Assistance Program demonstrates how data structures and algorithms affect a solution. I added binary search alongside hash-table searching, compared their behavior, and measured repeated search operations. This helped me consider trade-offs instead of assuming one approach is always best. It also reinforced that measured performance depends on the data and test conditions, not only on theoretical time complexity.</p>
-      <h3>Computing Practices and Tools</h3>
-      <p>My internship work with Python, automated testing, debugging, and log analysis has helped me apply software engineering practices to practical problems. In my CS-300 project, I improved input handling and error reporting and added course-data validation for duplicate course IDs and prerequisites that do not exist in the loaded data. My independent game projects provide another example of applying programming tools and iterative development to produce a usable result.</p>
-      <h3>Security Mindset and Professional Integrity</h3>
-      <p>My code review helped me look beyond whether a program functions and consider weaknesses in its design, input handling, and treatment of sensitive information. My internship has also reinforced that security and integrity matter in everyday scripting and testing, not just in large applications. A small script can still affect important data or influence decisions, so I need to be careful about what it changes, how it handles information, and whether its results are trustworthy.</p>
-      <p>I have also learned how important it is to speak up when something does not seem right instead of ignoring a concern just because it is uncomfortable or inconvenient. In a professional environment, overlooking a problem or misrepresenting a result can have serious consequences for the team, the company, and the people who depend on the work. I want to be someone who takes responsibility, documents concerns honestly, and asks questions when a result or practice seems wrong. I still have more to learn about security, but I understand that protecting systems and maintaining professional integrity are responsibilities throughout development.</p>
-      <p>The artifacts in this portfolio use one project, the CS-300 Advising Assistance Program, to demonstrate different areas of my development. The software design and engineering enhancement focuses on input validation and error handling. The algorithms and data structures enhancement compares hash-table lookup with binary search and includes performance testing. The database-focused enhancement checks course data for duplicate identifiers and prerequisites that are not present in the loaded records. Keeping the same artifact allowed me to build on existing work and demonstrate several types of improvement without starting over each time.</p>
-      <p>The code review provides a starting point for understanding the project and identifying areas for improvement, while the three narratives explain the reasoning and learning behind each enhancement. Together, these pieces show my ability to review existing code, make targeted changes, test results, and reflect on trade-offs. I also draw on my internship and independent game development to show how I apply these skills in different settings. I see this portfolio as evidence of my progress and as a starting point for continued growth as a software engineer and game developer.</p>
-      <p><a href="professional-self-assessment.html">Read the self-assessment as a standalone document</a></p>
-      <p class="links"><a href="https://github.com/NicholasJustus">GitHub</a><a href="https://sundaydrivegames.itch.io/">Sunday Drive Games</a><a href="https://www.linkedin.com/in/nicholas-justus/">LinkedIn</a></p>
-    </section>
-    <section id="review">
-      <h2>Code Review</h2>
-      <p>This code review video documents my initial review of the Rescue Animal Dashboard, the artifact I originally selected for CS 499. During enhancement work, I found that the application depended on a course-hosted database environment that was no longer available to me locally, which prevented reliable testing.</p>
-      <p>I then moved all three enhancement categories to my CS-300 Advising Assistance Program so I could make and test improvements in one working application. The video remains part of my project history, while the software design, algorithms and data structures, and data-validation enhancements presented below use the CS-300 artifact.</p>
-      <p><a href="https://youtu.be/f-0m6GvQtZc" target="_blank" rel="noopener noreferrer"><strong>Watch my original CS 499 Code Review (Unlisted YouTube video)</strong></a></p>
-      <p><strong>CS-300 project repository:</strong> <a href="https://github.com/NicholasJustus/Data-Structures-Algorithms-Analysis-and-Design">CS-300 Advising Assistance Program</a></p>
-      <p><strong>Source files:</strong> <a href="artifacts/cs300-original/ProjectTwo.cpp">Original/baseline version</a> | <a href="artifacts/cs300-enhanced/ProjectTwo.cpp">Enhanced version</a></p>
-    </section>
-    <section id="software">
-      <h2>Enhancement One: Software Design and Engineering</h2>
-      <p><strong>Artifact:</strong> CS-300 Advising Assistance Program (C++)</p>
-      <p>This enhancement focused on input validation, error handling, and making the program's behavior clearer when it encounters invalid input or file problems.</p>
-      <p><a href="narratives/software-design-engineering.html">Read the enhancement narrative</a></p>
-      <p><a href="https://github.com/NicholasJustus/Data-Structures-Algorithms-Analysis-and-Design">View the CS-300 source repository</a></p>
-    </section>
-    <section id="algorithms">
-      <h2>Enhancement Two: Algorithms and Data Structures</h2>
-      <p><strong>Artifact:</strong> CS-300 Advising Assistance Program (C++)</p>
-      <p>This enhancement added binary search alongside hash-table searching, algorithm comparison, time-complexity information, and performance testing. The recorded performance test used eight courses and 100,000 search operations, so its timings should be understood in that context.</p>
-      <p><a href="narratives/algorithms-data-structures.html">Read the enhancement narrative</a></p>
-      <p><a href="https://github.com/NicholasJustus/Data-Structures-Algorithms-Analysis-and-Design">View the CS-300 source repository</a></p>
-    </section>
-    <section id="databases">
-      <h2>Enhancement Three: Databases and Data Integrity</h2>
-      <p><strong>Artifact:</strong> CS-300 Advising Assistance Program (C++)</p>
-      <p>This enhancement added course-data validation, including checks for duplicate course IDs and prerequisites that are not present in the loaded course records. It builds on the earlier search and performance improvements.</p>
-      <p><a href="narratives/databases.html">Read the enhancement narrative</a></p>
-      <p><a href="https://github.com/NicholasJustus/Data-Structures-Algorithms-Analysis-and-Design">View the CS-300 source repository</a></p>
-    </section>
-  </main>
-  <footer><p>Nicholas Justus | CS 499 Computer Science Capstone</p></footer>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Nicholas Justus</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#games">Games</a></li>
+        <li><a href="#concepts">Concept art</a></li>
+        <li><a href="#sprites">More pixel work</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="namerow">
+          <img class="portrait" src="images/portrait.gif" width="384" height="384" alt="Animated pixel art self-portrait of Nicholas, a bearded man with glasses, smiling">
+          <h1>Nicholas Justus</h1>
+        </div>
+        <p class="role">Game developer. Pixel artist. Software engineer.</p>
+        <p class="lede">I design, program, draw and animate my own games as Sunday Drive Games. I also bring a year of test automation and firmware validation experience from embedded aerospace.</p>
+        <div class="btns">
+          <a class="btn" href="https://sundaydrivegames.itch.io/" target="_blank" rel="noopener">Play My Games</a>
+          <a class="btn ghost" href="resume.pdf" target="_blank" rel="noopener">Download resume</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/nicholas-justus/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+        <ul class="facts" aria-label="Highlights">
+          <li>B.S. Computer Science, Software Engineering</li>
+          <li>3.92 GPA</li>
+          <li>Summa Cum Laude</li>
+          <li>President's List</li>
+          <li>Open to game studio and software roles</li>
+        </ul>
+      </div>
+      <div class="logo-frame">
+        <a href="https://sundaydrivegames.itch.io/" target="_blank" rel="noopener" aria-label="Sunday Drive Games on itch.io" class="logo-link"><img src="images/logo-main.gif" width="744" height="632" alt="Animated Sunday Drive Games logo: a pickup truck driving on a mountain road beside tall pines, with snowy peaks behind"></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= QUICK LOOK ================= -->
+  <section class="quick" aria-labelledby="quick-title">
+    <div class="wrap">
+      <h2 id="quick-title">Quick look</h2>
+      <p class="hint">Click any of these boxes to jump to that section.</p>
+      <ul class="qgrid">
+        <li><a href="#garden-wall"><span class="qthumb"><img src="images/otgw-gameplay.png" width="640" height="576" loading="lazy" alt="Over the Garden Wall fan game gameplay screenshot"></span><span class="qlabel">Garden Wall fan game</span></a></li>
+        <li><a href="#trust-fall-summit"><span class="qthumb"><img src="images/tfs-cover.png" width="315" height="250" loading="lazy" alt="Trust Fall Summit cover art: a ranger riding a moose past a snowy sign"></span><span class="qlabel">Trust Fall Summit</span></a></li>
+        <li><a href="#mech"><span class="qthumb" style="--tile:#625d54"><img style="object-fit:contain" src="images/mech-3-jet.gif" width="840" height="768" loading="lazy" alt="Animated green mech jetting forward"></span><span class="qlabel">Mech game concept</span></a></li>
+        <li><a href="#tater-tot"><span class="qthumb" style="--tile:#2a4230"><img src="images/truck.gif" width="1355" height="895" loading="lazy" alt="Animated garbage truck from Tater Tot: Dumpster Dash" style="transform:scale(1.25)"></span><span class="qlabel">Tater Tot: Dumpster Dash</span></a></li>
+        <li><a href="#concepts"><span class="qthumb"><img src="images/level-concept-color.png" width="1002" height="899" loading="lazy" alt="Autumn forest level color concept"></span><span class="qlabel">Roguelike concept</span></a></li>
+        <li><a href="#sprites"><span class="qthumb"><img src="images/snail-mail-title.png" width="872" height="816" loading="lazy" alt="Snail Mail title screen in a four-color Game Boy palette"></span><span class="qlabel">More pixel work</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= OVER THE GARDEN WALL (FAN GAME) ================= -->
+  <section id="games" class="band otgw"><span id="garden-wall"></span>
+    <div class="wrap">
+      <div class="layout">
+        <div>
+          <h2>Over the Garden Wall fan game</h2>
+          <ul class="tags"><li>GB Studio</li><li>Game Boy Color</li><li>Pixel art</li><li>Fan project</li></ul>
+          <p>A fan-made pixel art platformer for the Game Boy Color, based on the animated series Over the Garden Wall. I drew the box art, the characters, the tree stump and the forest myself.</p>
+          <p class="note">Unofficial, non-commercial fan project. Over the Garden Wall and its characters belong to their creators and owners.</p>
+          <div class="btns" style="margin-top:1.25rem">
+            <a class="btn" href="https://sundaydrivegames.itch.io/over-the-garden-wall-unofficial-fan-game" target="_blank" rel="noopener">Play on itch.io</a>
+          </div>
+        </div>
+        <div class="shots">
+          <figure>
+            <a href="https://sundaydrivegames.itch.io/over-the-garden-wall-unofficial-fan-game" target="_blank" rel="noopener" aria-label="Over the Garden Wall fan game on itch.io: box art"><div class="tile nat"><img src="images/otgw-box-art.png" width="630" height="500" loading="lazy" alt="Game Boy Color style box art for Over the Garden Wall, with a lantern showing silhouettes of Wirt and Greg under the title"></div></a>
+            <figcaption>Box art</figcaption>
+          </figure>
+          <figure>
+            <div class="tile"><img src="images/gbstudio-splash.gif" width="160" height="144" loading="lazy" alt="Animated splash screen of a Game Boy Color cartridge sliding into a yellow console"></div>
+            <figcaption>Custom boot splash screen I drew with Aseprite</figcaption>
+          </figure>
+        </div>
+        <div class="shots">
+          <figure>
+            <a href="https://sundaydrivegames.itch.io/over-the-garden-wall-unofficial-fan-game" target="_blank" rel="noopener" aria-label="Over the Garden Wall fan game on itch.io: the tree stump"><div class="tile"><img src="images/otgw-stump-native.png" width="160" height="144" loading="lazy" alt="Gameplay screenshot of a pixel art forest scene with a large frowning tree stump, a bluebird on top, and characters on either side"></div></a>
+            <figcaption>First concept art test scene</figcaption>
+          </figure>
+          <figure>
+            <div class="tile"><img src="images/otgw-dialogue-eyes.png" width="160" height="144" loading="lazy" alt="Screenshot of a dialogue box saying "You have beautiful eyes!" in a machinery room with a black cat creature with a red eye"></div>
+            <figcaption>Dialogue and cutscenes</figcaption>
+          </figure>
+          <figure>
+            <div class="tile"><img src="images/otgw-forest-platform.png" width="160" height="144" loading="lazy" alt="Screenshot of a platforming section in an autumn forest with a skeleton throwing a bone and pumpkin-headed enemies"></div>
+            <figcaption>Platforming, autumn forest</figcaption>
+          </figure>
+          <figure>
+            <div class="tile"><img src="images/otgw-dialogue-oil.png" width="160" height="144" loading="lazy" alt="Screenshot of Wirt and a hatted man beside a barn with a dialogue box saying "That's enough oil. Good work, boy.""></div>
+            <figcaption>Story scenes</figcaption>
+          </figure>
+          <figure>
+            <div class="tile"><img src="images/otgw-game-over.png" width="160" height="144" loading="lazy" alt="Game over screen with a dark antlered silhouette holding a lantern and the text Continue? A equals yes, B equals no"></div>
+            <figcaption>Game over screen</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GAME 1: TRUST FALL SUMMIT ================= -->
+  <section id="trust-fall" class="band tfs"><span id="trust-fall-summit"></span>
+    <div class="wrap">
+      <div class="game-head">
+        <div>
+          <img class="sign" src="images/tfs-sign.png" width="480" height="150" alt="Trust Fall Summit 2026 wooden sign covered in snow">
+          <h2>Trust Fall Summit</h2>
+          <ul class="tags"><li>Godot</li><li>Browser game</li><li>Brackeys Game Jam 2026.2</li><li>Original chiptune</li></ul>
+          <p>A complete browser game made for Brackeys Game Jam 2026.2 around the theme "Trust No One." I made the code, the pixel art and animation, and composed the chiptune soundtrack in DefleMask.</p>
+        </div>
+        <div class="btns">
+          <a class="btn" href="https://sundaydrivegames.itch.io/trust-fall-summit" target="_blank" rel="noopener">Play on itch.io</a>
+        </div>
+      </div>
+
+      <div class="top">
+        <figure>
+          <div class="tile"><img src="images/tfs-cover.png" width="315" height="250" alt="Cover art: a park ranger riding a moose past a snowy Trust Fall Summit sign, with a giant snowball rolling in"></div>
+          <figcaption>Cover art</figcaption>
+        </figure>
+        <figure>
+          <div class="tile"><img data-native="240" src="images/tfs-gondola.gif" width="960" height="908" loading="lazy" alt="Animated opening cutscene of a gondola riding up a snowy mountain"></div>
+          <figcaption>Opening cutscene</figcaption>
+        </figure>
+      </div>
+
+      <div class="row r3">
+        <figure>
+          <div class="tile"><img data-native="48" src="images/tfs-snowboarder.gif" width="480" height="480" loading="lazy" alt="Animated pixel snowboarder in a red sweater throwing a snowball"></div>
+          <figcaption>Snowboarder, throwing a snowball</figcaption>
+        </figure>
+        <figure>
+          <div class="tile"><img data-native="48" src="images/tfs-yard-sale.gif" width="288" height="288" loading="lazy" alt="Animated Yard Sale animation of the snowboarder crashing in the snow"></div>
+          <figcaption>Yard Sale</figcaption>
+        </figure>
+        <figure>
+          <div class="tile"><img data-native="32" src="images/tfs-raccoon.gif" width="256" height="192" loading="lazy" alt="Animated pixel raccoon surrounded by chunks of ice"></div>
+          <figcaption>Raccoon</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GAME 2: MECH ================= -->
+  <section id="mech" class="band mech">
+    <div class="wrap">
+      <div class="game-head">
+        <div>
+          <!-- EDIT: put your mech game's real title here if it has one -->
+          <h2>Mech game concept</h2>
+          <ul class="tags"><li>Concept</li><li>Pixel art</li><li>Character animation</li><li>Environment art</li></ul>
+          <p>A game concept in development: a capybara pilot and a green mech, drawn and animated from scratch. The garage is a space-station concept scene, and the mech has animations for boot-up, walking, jetting and firing.</p>
+        </div>
+      </div>
+
+      <figure style="margin-bottom:1.1rem">
+        <div class="tile sky"><img data-native="320" src="images/garage.gif" width="1920" height="1080" loading="lazy" alt="Animated space-station garage with a capybara mechanic standing next to a large green mech"></div>
+        <figcaption>Space station garage, idle concept</figcaption>
+      </figure>
+
+      <div class="row r2 mechgrid">
+        <figure><div class="tile"><img data-native="140" src="images/mech-1-power-on.gif" width="768" height="768" loading="lazy" alt="Animated capybara pilot climbing into the green mech as it powers on"></div><figcaption>Power on</figcaption></figure>
+        <figure><div class="tile"><img data-native="140" src="images/mech-2-walk.gif" width="768" height="768" loading="lazy" alt="Animated green mech walk cycle"></div><figcaption>Walking</figcaption></figure>
+        <figure><div class="tile"><img data-native="140" src="images/mech-3-jet.gif" width="768" height="768" loading="lazy" alt="Animated green mech jetting forward with thrusters"></div><figcaption>Jetting</figcaption></figure>
+        <figure><div class="tile"><img data-native="140" src="images/mech-4-fire.gif" width="840" height="768" loading="lazy" alt="Animated green mech firing its guns while jetting"></div><figcaption>Firing while jetting</figcaption></figure>
+      </div>
+
+      <figure style="margin-top:1.1rem">
+        <div class="tile"><img src="images/characters-mech.png" width="1513" height="369" loading="lazy" alt="Character concept lineup: a capybara in a green jumpsuit, a white rabbit in a blue suit, Pix the gold drone, and two enemy crocodile characters in armor"></div>
+        <figcaption>Character concepts: capybara, rabbit, Pix and two enemy crocodiles</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= GAME 3: TATER TOT ================= -->
+  <section id="tater-tot" class="band tater">
+    <div class="wrap">
+      <div class="game-head">
+        <div>
+          <h2>Tater Tot: Dumpster Dash</h2>
+          <ul class="tags"><li>Godot</li><li>GDScript</li><li>2D auto-runner</li><li>Aseprite</li></ul>
+          <p>An original 2D auto-runner I designed, programmed and shipped on itch.io. It has player movement, obstacles, lives, scoring, HUD elements, menus, cutscenes and high-score entry. All the pixel art and animation is mine.</p>
+        </div>
+        <div class="btns">
+          <a class="btn" href="https://sundaydrivegames.itch.io/tater-tots-dumpster-dash" target="_blank" rel="noopener">Play on itch.io</a>
+        </div>
+      </div>
+      <div class="layout">
+        <figure>
+          <div class="tile"><img data-native="271" src="images/truck.gif" width="1355" height="895" loading="lazy" alt="Animated garbage truck driving with its headlights on"></div>
+          <figcaption>Garbage truck, gameplay</figcaption>
+        </figure>
+        <div>
+          <figure style="margin-bottom:1.1rem">
+        <div class="tile" style="width:max-content;max-width:100%"><img data-native="129" data-max="4" src="images/tater-portraits.png" width="129" height="56" loading="lazy" alt="Two pixel art character portraits: an angry man with sunglasses and a red cap, and a grinning raccoon"></div>
+        <figcaption>Character portraits</figcaption>
+      </figure>
+        <figure>
+          <div class="tile"><img data-native="76" src="images/raccoon-run.gif" width="304" height="256" loading="lazy" alt="Animated Tater Tot the raccoon running"></div>
+          <figcaption>Tater Tot, run cycle</figcaption>
+        </figure>
+        </div>
+      </div>
+      <div class="t2">
+        <figure>
+          <div class="tile"><img data-native="320" src="images/tater-intro.gif" width="1280" height="720" loading="lazy" alt="Animated game intro: the back of a green garbage truck with a white cube-shaped character looking out through the trash"></div>
+          <figcaption>Game intro</figcaption>
+        </figure>
+        <figure>
+          <div class="tile"><img data-native="320" src="images/trash-tip-over.gif" width="1600" height="900" loading="lazy" alt="Animated street scene at sunset where a trash can tips over under a glowing street lamp"></div>
+          <figcaption>Opening cut scene</figcaption>
+        </figure>
+      </div>
+      <figure style="margin-top:1.1rem">
+        <div class="tile"><img src="images/street.png" width="1280" height="180" loading="lazy" alt="Pixel art city street background with brick apartment buildings, a glowing street lamp, a dumpster and trash cans"></div>
+        <figcaption>Auto Scrolling Background</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= CONCEPT ART ================= -->
+  <section id="concepts" class="band concept">
+    <div class="wrap">
+      <h2>Concept art</h2>
+      <p class="lead">Level layouts, color studies and character lineups from my game projects.</p>
+
+      <div class="row r2">
+        <figure>
+          <div class="tile"><img src="images/level-concept-gb.png" width="1036" height="938" loading="lazy" alt="Level design concept of a forest with a cabin, a signpost and two characters, in a four-shade green Game Boy palette"></div>
+          <figcaption>Level design concept, four-shade green palette</figcaption>
+        </figure>
+        <figure>
+          <div class="tile"><img src="images/level-concept-color.png" width="1002" height="899" loading="lazy" alt="The same forest level in a full-color autumn palette with orange and red trees, pink sky and rays of light"></div>
+          <figcaption>Same level as a color concept, autumn palette</figcaption>
+        </figure>
+      </div>
+
+      <div class="stack">
+        <figure>
+          <div class="tile"><img src="images/characters-ranok.png" width="1013" height="323" loading="lazy" alt="Character concepts: a bear in a red scarf, a lizard in overalls, a cat wizard in a blue hat, and a purple hooded necromancer villain with a staff"></div>
+          <figcaption>Character concepts: bear, lizard, cat wizard and necromancer villain</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MORE PIXEL WORK ================= -->
+  <section id="sprites" class="band gb">
+    <div class="wrap">
+      <h2>More pixel work</h2>
+      <p class="lead">Character sprites, a Game Boy-style title screen, and ideas for games I want to make.</p>
+      <div class="row r2" style="grid-template-columns:1.3fr 1fr">
+        <figure>
+          <div class="tile big"><img data-native="218" src="images/snail-mail-title.png" width="872" height="816" loading="lazy" alt="Snail Mail title screen showing a snail wearing a cap, in a four-color Game Boy palette"></div>
+          <figcaption>Snail Mail, title screen</figcaption>
+        </figure>
+        <div class="row r2" style="align-content:start">
+          <figure><div class="tile"><img data-native="24" src="images/snail-walk.gif" width="192" height="192" loading="lazy" alt="Animated snail walking"></div><figcaption>Snail walk cycle</figcaption></figure>
+          <figure><div class="tile"><img data-native="48" src="images/ranok-walk.gif" width="192" height="192" loading="lazy" alt="Animated bear in a red scarf walking"></div><figcaption>Ranok walk cycle</figcaption></figure>
+          <figure><div class="tile sq" style="--tile:#614a3c"><img src="images/pix-idle.gif" width="512" height="448" loading="lazy" style="transform:scale(2.2)" alt="Animated small gold robot drone with glowing cyan eyes, idling"></div><figcaption>Pix, idle</figcaption></figure>
+          <figure><div class="tile sq" style="--tile:#234146"><img data-native="64" src="images/gus.png" width="256" height="256" loading="lazy" alt="Pixel art of Gus, a gray tabby cat fisherman in an orange bucket hat and green fishing vest holding a fishing rod"></div><figcaption>Gus, from my game idea Pond Dippers</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ENGINEERING ================= -->
+  <section id="experience" class="band eng">
+    <div class="wrap">
+      <h2>Experience</h2>
+      <p class="lead">A year of test automation and firmware validation for embedded aerospace systems, plus the games I build on my own.</p>
+      <div class="cols">
+        <div>
+          <article class="card">
+            <header>
+              <h3>Founder and Developer, Sunday Drive Games</h3>
+              <span class="when">2026 to present</span>
+            </header>
+            <ul>
+              <li>Designed, built, tested and shipped three complete video games end to end in Godot (GDScript) and GB Studio, including one under a game jam deadline.</li>
+              <li>Play the games on <a href="https://sundaydrivegames.itch.io/" target="_blank" rel="noopener">itch.io</a>.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <header>
+              <h3>Software Engineering Intern, Pivotal Aero</h3>
+              <!-- EDIT: confirm the start date -->
+              <span class="when">Palo Alto, CA · Nov 2025 to Nov 2026</span>
+            </header>
+            <ul>
+              <li>Build and maintain automated unit and integration tests in Python (pytest) for embedded aerospace firmware.</li>
+              <li>Write monkey-patching scripts that isolate code from hardware dependencies for reliable unit testing.</li>
+              <li>Streamline software and firmware validation with Python analysis and reporting scripts using API data.</li>
+              <li>Build log analysis tools that pinpoint issues across hardware and software.</li>
+              <li>Work in Git-based workflows and CI pipelines alongside engineers and subject matter experts.</li>
+            </ul>
+          </article>
+        </div>
+        <div>
+          <article class="card">
+            <header>
+              <h3>B.S. Computer Science, Software Engineering</h3>
+              <span class="when">2023 to 2026</span>
+            </header>
+            <p><strong>Summa Cum Laude</strong> with a <strong>3.92 GPA</strong>, and <strong>President's List</strong>.</p>
+            <p>Southern New Hampshire University, graduated Nov 2026</p>
+          </article>
+          <article class="card">
+            <h3 style="margin-bottom:.7rem">Skills</h3>
+            <ul class="skill-list" style="padding-left:0">
+              <li><strong>Languages</strong>Python, C, C++, Java, C#, JavaScript, TypeScript, SQL, GDScript</li>
+              <li><strong>Testing</strong>Pytest, Unit and Integration Testing, Mocking and Monkey Patching, Test Automation, QA, Debugging</li>
+              <li><strong>Systems</strong>Embedded Systems, Firmware Validation, OS Fundamentals, Linux, Log Analysis</li>
+              <li><strong>Tools</strong>Git/GitHub, CI/CD Pipelines, REST APIs, Visual Studio, VS Code</li>
+              <li><strong>Game Development</strong>Godot, 2D Gameplay, Game Systems, Game Jams</li>
+              <li><strong>Art and Music</strong>Aseprite, Pixel Art, Sprite Animation, DefleMask, Chiptune Composition</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact" class="contact" style="padding:5rem 0">
+    <div class="wrap">
+      <img src="images/logo-gold.gif" width="960" height="864" loading="lazy" alt="Animated Sunday Drive Games logo: a pickup truck on a mountain road, in a four-color palette">
+      <div>
+        <h2>Let's talk</h2>
+        <p>I'm looking to join a game studio, and I'm also open to entry-level software engineering roles. Sunday Drive Games is the name I publish my games under. I reply within a day or two.</p>
+        <div class="btns">
+          <a class="btn" href="https://sundaydrivegames.itch.io/" target="_blank" rel="noopener">itch.io</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/nicholas-justus/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn ghost" href="https://github.com/NicholasJustus" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <p style="margin-top:1.25rem">Email: <a href="mailto:Nicholaswjustus@gmail.com">Nicholaswjustus@gmail.com</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Nicholas Justus · Games by Sunday Drive Games</span>
+    <span>Santa Clara, CA</span>
+  </div>
+</footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<script>
+(function(){
+function snap(){
+  var imgs=document.querySelectorAll('img[data-native]');
+  imgs.forEach(function(i){i.style.width='';i.style.height='';});
+  imgs.forEach(function(i){
+    var t=i.closest('.tile');if(!t)return;
+    var n=+i.dataset.native,avail=(i.dataset.max?t.parentElement:t).clientWidth-6,k=Math.min(Math.floor(avail/n),+i.dataset.max||99);
+    if(k>=1){i.style.width=(n*k)+'px';i.style.height='auto';i.style.maxWidth='none';i.style.imageRendering='pixelated';}
+  });
+  document.querySelectorAll('img:not([data-native])').forEach(function(i){
+    if(!i.naturalWidth)return;
+    i.style.imageRendering=(i.clientWidth&&i.clientWidth<i.naturalWidth)?'auto':'';
+  });
+}
+document.querySelectorAll('img').forEach(function(i){i.addEventListener('load',snap);});
+window.addEventListener('resize',snap);window.addEventListener('load',snap);snap();
+})();
+</script>
 </body>
 </html>
